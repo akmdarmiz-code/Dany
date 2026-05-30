@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeCraft Proposal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transition: all 0.3s ease;
+        }
+
+        .gif-container {
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .gif-container img {
+            height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        h2 {
+            color: #d32f2f;
+            margin-bottom: 30px;
+            font-size: 24px;
+            direction: rtl;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 100px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 35px;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s;
+        }
+
+        #yes-btn {
+            background-color: #e91e63;
+            color: white;
+            z-index: 10;
+        }
+
+        #yes-btn:active {
+            transform: scale(0.95);
+        }
+
+        #no-btn {
+            background-color: #f5f5f5;
+            color: #757575;
+            border: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="gif-container">
+            <img id="status-gif" src="https://media.tenor.com/w90Y3GjP0S8AAAAi/cat-heart.gif" alt="Cute Cat">
+        </div>
+
+        <h2 id="question-text">هاوسەرگیریم لەگەڵ دەکەیت؟ 💍❤️</h2>
+
+        <div class="btn-group">
+            <button id="yes-btn" onclick="celebrate()">بەڵێ</button>
+            <button id="no-btn" onmouseover="shrinkNoButton()" onclick="shrinkNoButton()">نەخێر</button>
+        </div>
+    </div>
+
+    <script>
+        let yesScale = 1;
+        let noScale = 1;
+
+        function shrinkNoButton() {
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+
+            // Make the "Yes" button progressively bigger
+            yesScale += 0.25;
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // Make the "No" button progressively smaller
+            noScale -= 0.15;
+            if (noScale < 0.2) {
+                noBtn.style.display = 'none'; // Disappear entirely if clicked too much
+            } else {
+                noBtn.style.transform = `scale(${noScale})`;
+            }
+        }
+
+        function celebrate() {
+            // Update Card Layout for the acceptance state
+            document.getElementById('question-text').innerHTML = "یەیی! کەواتە ڕۆژێکی دیاری بکە بۆ ئاهەنگەکە! 🎉✨";
+            document.getElementById('status-gif').src = "https://media.tenor.com/Z9WfWw4v9m8AAAAi/tkthao219-bubududu.gif";
+            
+            // Remove the choice buttons entirely
+            document.querySelector('.btn-group').innerHTML = "";
+        }
+    </script>
+
+</body>
+</html>
